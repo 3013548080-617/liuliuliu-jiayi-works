@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why not me？| 刘嘉仪 转专业作品集</title>
+    <link rel="icon" href="https://s3.bmp.ovh/2026/03/19/PnJN9W4A.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#75D9CC',
+                        secondary: '#ADCDC6',
+                        accent: '#F1B8BB',
+                        darkModeBg: '#1a1a2e',
+                        iceBrown: '#D4A373'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(117, 217, 204, 0.9);
+            }
+            .text-ice-stroke {
+                -webkit-text-stroke: 2px #D4A373;
+                paint-order: stroke fill;
+            }
+            .bg-gradient-dark {
+                background: linear-gradient(135deg, #0f0f1a 0%, #ADCDC6 100%);
+            }
+            .scrollbar-custom {
+                scrollbar-width: thin;
+                scrollbar-color: #75D9CC #ADCDC6;
+            }
+            .scrollbar-custom::-webkit-scrollbar {
+                width: 6px;
+            }
+            .scrollbar-custom::-webkit-scrollbar-track {
+                background: #ADCDC6;
+            }
+            .scrollbar-custom::-webkit-scrollbar-thumb {
+                background: #75D9CC;
+                border-radius: 3px;
+            }
+            .category-btn.active {
+                background-color: theme('colors.accent');
+                color: white;
+            }
+            .category-btn.active span {
+                background-color: white;
+                color: theme('colors.accent');
+            }
+            .work-card {
+                transition: all 0.3s ease;
+            }
+            .work-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(117, 217, 204, 0.15);
+                border-color: theme('colors.primary');
+            }
+            iframe {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border: none;
+                background: #000;
+            }
+            .pacman {
+                position: relative;
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                background: #FFCC00;
+                clip-path: polygon(0 0, 0 100%, 100% 50%);
+                animation: eat 0.4s infinite alternate;
+            }
+            .pacman::after {
+                content: '';
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: #000;
+            }
+            .dot {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: #3498db;
+                margin: 0 10px;
+                opacity:1;
+            }
+            .dots-container { 
+                display:flex; 
+                align-items:center; 
+                margin:20px 0; 
+            }
+            .loading-text { 
+                animation: shake 1.5s infinite ease-in-out; 
+            }
+            @keyframes eat {
+                0% { clip-path: polygon(0 0,0 100%,100% 50%); }
+                100% { clip-path: polygon(0 20%,0 80%,100% 50%); }
+            }
+            @keyframes shake {
+                0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}
+            }
+            @keyframes fadeOut { to{opacity:0;} }
+            @keyframes fadeIn { 
+                from{opacity:0;transform:translateY(20px);}
+                to{opacity:1;transform:translateY(0);}
+            }
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity:0.6; }
+                50% { transform: translateY(-20px) translateX(10px); opacity:0.3; }
+                100% { transform: translateY(0) translateX(0); opacity:0.6; }
+            }
+            .float-particle {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(117, 217, 204, 0.3);
+                animation: float 8s infinite ease-in-out;
+                pointer-events: none;
+            }
+            .cloud-line {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                width: 48px;
+                height: 32px;
+                stroke: #F1B8BB;
+                stroke-width:2;
+                fill:none;
+            }
+            .insight-box {
+                position:relative;
+                background: rgba(15, 23, 42, 0.7);
+                border:1px solid #75D9CC;
+                border-radius:16px;
+                padding:20px;
+                margin-bottom:16px;
+            }
+            .watermark-text {
+                opacity:0.25;
+                font-style:italic;
+                color:#F1B8BB;
+                text-align:right;
+                margin-top:12px;
+            }
+            .modal-box {
+                background: linear-gradient(135deg, #ADCDC6 0%, #e2f4f1 100%);
+                border:2px solid #F1B8BB;
+                border-radius:24px;
+                max-width:800px;
+                width:90%;
+                max-height:80vh;
+                overflow-y:auto;
+                padding:32px;
+                position:relative;
+            }
+            .modal-box::-webkit-scrollbar {
+                width:8px;
+            }
+            .modal-box::-webkit-scrollbar-thumb {
+                background:#F1B8BB;
+                border-radius:4px;
+            }
+            .cursor-hand {
+                cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100"><path d="M30,70 C30,50 45,40 60,40 C75,40 85,55 80,75 C75,95 50,90 30,70 Z M55,30 L65,15 L70,20 L60,35 Z" fill="%23fff" stroke="%238B4513" stroke-width="4"/></svg>'), auto;
+            }
+
+            /* 转专业动机 超大弹窗 */
+            .major-modal-box {
+                background: linear-gradient(135deg, #ADCDC6 0%, #e2f4f1 100%);
+                border: 3px solid #F1B8BB;
+                border-radius: 28px;
+                max-width: 1100px;
+                width: 95%;
+                max-height: 90vh;
+                overflow-y: auto;
+                padding: 50px 40px;
+                position: relative;
+            }
+            .major-modal-box::-webkit-scrollbar {
+                width: 10px;
+            }
+            .major-modal-box::-webkit-scrollbar-thumb {
+                background: #F1B8BB;
+                border-radius: 6px;
+            }
+            .line-clamp-4 {
+                display: -webkit-box;
+                -webkit-line-clamp: 4;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body class="bg-secondary text-white min-h-screen overflow-x-hidden cursor-hand relative">
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <div class="fixed top-4 right-4 z-50 flex gap-2">
+        <button id="bgmToggle" class="w-10 h-10 rounded-full bg-primary/30 hover:bg-primary/50 flex items-center justify-center transition-all">
+            <i class="fa fa-music text-accent"></i>
+        </button>
+    </div>
+    <audio id="bgm" loop preload="none">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-tech-house-vibes-130.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="loader" class="fixed inset-0 bg-secondary flex flex-col items-center justify-center z-[9999]">
+        <div class="flex items-center mb-8">
+            <div class="pacman"></div>
+            <div class="dots-container">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div class="text-center">
+            <h2 class="text-5xl md:text-6xl text-white text-ice-stroke loading-text mb-4 font-bold tracking-widest">Loading</h2>
+            <div id="ellipsis" class="text-accent text-4xl font-bold">...</div>
+        </div>
+    </div>
+
+    <!-- 灵感手记弹窗 -->
+    <div id="modalMask" class="fixed inset-0 bg-black/70 z-[9998] hidden flex items-center justify-center p-4">
+        <div class="modal-box scrollbar-custom">
+            <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+            <h3 class="text-2xl font-bold text-primary mb-4">作品灵感手记</h3>
+            <div id="modalContent" class="text-gray-800 leading-relaxed whitespace-pre-line"></div>
+            <button id="modalClose" class="mt-6 w-full py-2 bg-accent/80 hover:bg-accent rounded-lg text-white font-bold transition-all">关闭</button>
+        </div>
+    </div>
+
+    <!-- 转专业动机 超大弹窗 -->
+    <div id="majorModalMask" class="fixed inset-0 bg-black/80 z-[9999] hidden flex items-center justify-center p-4">
+        <div class="major-modal-box scrollbar-custom">
+            <h3 class="text-3xl font-bold text-primary mb-6 text-center">转专业动机 · 完整自述</h3>
+            <div id="majorModalContent" class="text-gray-800 text-lg leading-loose whitespace-pre-line"></div>
+            <button id="majorModalClose" class="mt-8 w-full py-3 bg-accent/90 hover:bg-accent rounded-xl text-white font-bold transition-all text-lg">关闭</button>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden container mx-auto px-4 py-8 max-w-7xl relative z-10">
+        <header class="flex justify-between items-center mb-6">
+            <h1 id="main-title" class="text-[clamp(2.3rem,5vw,3.3rem)] font-bold text-accent text-shadow">Why not me？</h1>
+            <div class="flex gap-3">
+                <button id="darkModeBtn" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/40 transition-all">
+                    <i id="modeIcon" class="fa fa-moon-o text-accent"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1">
+                <div class="bg-gradient-dark rounded-2xl p-8 shadow-xl border border-primary/20">
+                    <div class="relative mb-8">
+                        <img src="https://s3.bmp.ovh/2026/03/18/Dkd7BLN7.jpg" class="w-full rounded-2xl object-cover border-2 border-primary/50">
+                        <div class="absolute bottom-3 right-3 bg-accent text-white px-3 py-1 rounded-full text-sm">刘嘉仪</div>
+                    </div>
+                    <div class="flex justify-around items-center py-6 border-t border-b border-primary/20 mb-6 px-4">
+                        <a href="https://b23.tv/siRstEb" class="flex flex-col items-center text-accent hover:text-primary w-20"><i class="fa fa-bilibili text-4xl mb-3"></i><span>Bilibili</span></a>
+                        <a href="https://user.qzone.qq.com/3013548080" class="flex flex-col items-center text-accent hover:text-primary w-20"><i class="fa fa-qq text-4xl mb-3"></i><span>QQ</span></a>
+                        <div class="flex flex-col items-center text-accent hover:text-primary relative group w-20">
+                            <i class="fa fa-wechat text-4xl mb-3"></i>
+                            <span>微信</span>
+                            <div class="hidden group-hover:block absolute -bottom-[500px] left-1/2 -translate-x-1/2 bg-white p-5 rounded-xl shadow-2xl z-50 w-[280px]">
+                                <img src="https://s3.bmp.ovh/2026/04/19/Fmax0SjD.jpg" alt="个人微信二维码" class="w-full aspect-square object-contain rounded-lg">
+                                <p class="text-base text-center text-gray-800 mt-4 font-medium">扫码添加微信</p>
+                            </div>
+                        </div>
+                        <a href="#" class="flex flex-col items-center text-accent hover:text-primary w-20"><i class="fa fa-weibo text-4xl mb-3"></i><span>Weibo</span></a>
+                        <a href="#" class="flex flex-col items-center text-accent hover:text-primary w-20"><i class="fa fa-twitter text-4xl mb-3"></i><span>Twitter</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-gradient-dark rounded-2xl p-5 shadow-xl border border-primary/20">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold text-primary text-shadow">刘嘉仪の个人简介</h2>
+                        <span id="current-date" class="bg-gray-800 text-primary px-3 py-1 rounded-full text-sm"></span>
+                    </div>
+                    <div class="h-[300px] scrollbar-custom overflow-y-auto pr-2 space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary mb-3 flex items-center">
+                                <span class="mr-2">|</span> About Me
+                            </h3>
+                            <p class="text-gray-300 leading-relaxed font-medium">
+尊敬的老师们好，我是来自25级工业设计2班的刘嘉仪。
+我一直坚信，技术是创意的载体，创意是技术的温度，而数字媒体技术，正是能把技术与审美、代码与灵感结合的专业。我发自内心热爱这个方向，从小学起就坚持创作，入学后更是主动自学建模、前端、编程，坚定地朝着数媒技术的方向深耕，因此迫切希望转入本专业，系统学习、实现更多创意作品。
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary mb-3 flex items-center">
+                                <span class="mr-2">|</span> 个人历程
+                            </h3>
+                            <p class="text-gray-300 leading-relaxed mb-3">
+兴趣起源：小学时用Flash 8做动画获市级二等奖，从此埋下“用技术创造作品”的种子。<br>
+目标追寻：高考第一志愿填报广工数媒技，虽被调剂但未放弃，从大一上开始为转专业做准备。<br>
+当前实践：自学前端开发与三维建模，尝试用HTML/CSS/JS搭建个人空间，用Blender实现创意构想，后续会学习maya等更专业的软件。
+                            </p>
+                        </div>
+                        <div class="relative">
+                            <h3 class="text-xl font-semibold text-primary mb-3 flex items-center">
+                                <span class="mr-2">|</span> 转专业动机
+                            </h3>
+                            <div class="space-y-3 text-gray-300 leading-relaxed font-medium">
+                                <p class="line-clamp-4">
+第一个层面，是关于“被调剂后的不甘与觉醒”。
+从小学开始，我就与数字媒体技术这个领域有过接触——Scratch、Flash 8，还跟着老师团队拿了市级奖项，那时候不懂什么叫“专业”，但那种“用技术做出作品，用作品获得荣誉”的快乐，我一直记得。高考填完志愿那天还剩三个小时提交志愿表，我在反反复复确认自己内心是真心喜欢数字媒体技术并且愿意为之努力，作一番成就，我把它改为了我的第一志愿，但录取结果出来那天，我被调剂了。说实话，那天晚上我失眠了。不是因为工业设计不好，而是因为我清楚地知道，我把数媒技写在第一志愿的时候，心里想的是什么——我想做那种“能用技术把想法变成作品”的事情，我想做我打心底热爱的东西，那是我小时候愿意旷课去完成的事情。当然，不甘心没有用，我得做点什么。所以从大一开学第一天起，我就在为转专业做准备。我主动在各种各样的平台去了解数媒技的课程设置、培养方案，去问学长学姐这个专业到底学什么、做什么。越了解，我越确定——这不是我一时冲动的选择，而是我真正想走的路。
+
+第二个层面，是关于我对这个专业的理解。
+我理解中的数字媒体技术，它的核心不是软件操作，也不是单纯的编程，而是成为“技术”和“创意”之间的桥梁。
+很多工科生做的作品技术很强，但不好看、不好用；很多艺术生做的作品很漂亮，但实现不了复杂的交互。而数媒技要培养的，恰恰是那种能把两边连起来的人。
+而作为纯理科的女生，我喜欢写代码时那种严密的逻辑感，也喜欢做建模、排版时那种把想法变成画面的成就感。我不想在技术和设计之间二选一，因为我觉得真正好的数字作品，两者缺一不可。
+
+第三个层面，是关于我内心的那种“非去不可”的感觉。
+说实话，在准备这些作品的过程中，我经常熬夜。改网页改到凌晨两点、调Blender的灯光调了一个小时还是不满意、C语言程序的bug改了整整一个下午——但我从来没有觉得痛苦或者想放弃。
+相反，每次问题解决的那一刻，我都会特别兴奋，甚至会激动地站起来走两圈。那种“从0到1把想法做出来”的成就感，是我在其它任何事情上都没有体验过的。
+我记得有一次，我的C语言程序终于跑通了，输入“triangle”画出了三角形，我当时盯着那个黑色的控制台窗口，心里想的是：这就是我想做的事情，这就是我想待的地方。
+
+所以，我想转专业，不是因为我讨厌现在的专业，也不是因为数媒技听起来更好听。而是因为我在做这些事情的时候，感觉到了一种前所未有的“对”。这种感觉骗不了人。
+
+所以今天我站在这里，准备了诸多作品，不是来证明我有多厉害，而是想诚实地告诉老师们：我找到了自己真正想做的事情，希望您能给我一个继续走下去的机会。然后再来说明一下我的学业情况，首先是高考成绩，也在评委老师们的手里，我非常清楚我的高考成绩和期末绩点不算优秀，不能给我带来什么优势。但是与数字媒体技术相关联的编程课程拿到89分、高数82分，都还不算太烂。英语四级615分，我也想借此说明，大学英语成绩并不能完全定义我的英语水平。近代史也能够拿到95分。当然，绩点也是实实在在的，我也不能自卖自夸，但是接下来作品展示环节，希望能用一些实际证明在学习中可能还未找到合适的方法，但在专业学习中我想我的自学能力与学习能力能够有所体现，我不是不够聪明，只是还没找到方法，但是我擅长笨鸟先飞。
+                                </p>
+                            </div>
+                            <button class="major-view-detail mt-3 px-4 py-2 bg-accent/80 hover:bg-accent rounded-lg text-sm transition-all font-medium">查看完整动机自述</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-dark rounded-2xl p-5 shadow-xl border border-primary/20">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold text-primary text-shadow">| 作品分类</h2>
+                        <span class="bg-gray-800 text-primary px-3 py-1 rounded-full text-sm">共 9 篇作品</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button class="category-btn active px-3 py-1.5 rounded-full font-medium flex items-center gap-1" data-category="all">全部 <span class="rounded-full w-5 h-5 flex items-center justify-center text-xs">9</span></button>
+                        <button class="category-btn px-3 py-1.5 bg-gray-800 text-primary rounded-full" data-category="frontend">前端开发 <span class="bg-gray-700 text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span></button>
+                        <button class="category-btn px-3 py-1.5 bg-gray-800 text-primary rounded-full" data-category="modeling">建模 <span class="bg-gray-700 text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span></button>
+                        <button class="category-btn px-3 py-1.5 bg-gray-800 text-primary rounded-full" data-category="code">编程 <span class="bg-gray-700 text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span></button>
+                        <button class="category-btn px-3 py-1.5 bg-gray-800 text-primary rounded-full" data-category="early">早期作品 <span class="bg-gray-700 text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span></button>
+                        <button class="category-btn px-3 py-1.5 bg-gray-800 text-primary rounded-full" data-category="study">学业情况 <span class="bg-gray-700 text-primary rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span></button>
+                    </div>
+
+                    <div id="works-container" class="space-y-3">
+                        <div class="category-content" data-category="all">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- HTML/CSS/JS 前端开发
+- C 语言 程序基础
+- Blender 三维建模渲染
+- 版式设计、动态视觉基础
+
+为了这次转专业面试，我比以往任何时候都确定，自己是真的热爱数字媒体技术。
+正是准备这些作品的过程，让我从零开始接触各种专业软件，一点点自学背后的逻辑，靠自己的灵感做出了这些看得见的作品。
+别人看只是短短几个视频，但我自己知道，真的是台上一分钟、台下十年功。所有东西都是我自学：从连按键功能都不懂，到能熟练操作、实现自己的想法；从刚入门C语言，到能写出能用的代码。
+这几个月无数个晚自习，我慢慢摸到了数字媒体技术创意和技术结合、想法落地成真的魅力。
+这个过程一点都不轻松，但我完全不觉得煎熬，反而越做越上头，越做越有成就感，越来越想把作品做到最好。
+是数字媒体技术，让我找到了自己真心想一直做下去、深耕下去的方向。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- HTML/CSS/JS 前端开发</p>
+                                    <p>- C 语言 程序基础</p>
+                                    <p>- Blender 三维建模渲染</p>
+                                    <p>- 版式设计、动态视觉基础</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+为了这次转专业面试，我比以往任何时候都确定，自己是真的热爱数字媒体技术。正是准备这些作品的过程，让我从零开始接触各种专业软件，一点点自学背后的逻辑，靠自己的灵感做出了这些看得见的作品。别人看只是短短几个视频，但我自己知道，真的是台上一分钟、台下十年功。所有东西都是我自学：从连按键功能都不懂，到能熟练操作、实现自己的想法；从刚入门C语言，到能写出能用的代码。这几个月无数个晚自习，我慢慢摸到了数字媒体技术创意和技术结合、想法落地成真的魅力。这个过程一点都不轻松，但我完全不觉得煎熬，反而越做越上头，越做越有成就感，越来越想把作品做到最好。是数字媒体技术，让我找到了自己真心想一直做下去、深耕下去的方向。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">前端开发 - 个人自我介绍网页</h4>
+                                    <img src="https://s3.bmp.ovh/2026/04/18/r5EsVIuQ.png" class="w-full rounded-lg mb-2">
+                                    <img src="https://s3.bmp.ovh/2026/04/18/noOyuBbz.png" class="w-full rounded-lg">
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">建模作品 1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533569260579&bvid=BV1NMdPBfEWz&cid=38165481488&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">建模作品 2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425289105964&bvid=BV1Y2dHBdERH&cid=37610130333&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533552547016&bvid=BV1tPdPBaEeR&cid=38165284492&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533569258022&bvid=BV1KMdPBfEta&cid=38165417954&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 3</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116426362847442&bvid=BV11sdWBUEC8&cid=37617207773&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">早期作品 - 视频1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425406546657&bvid=BV1ikdHBbEcP&cid=37611046351&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">早期作品 - 视频2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425440103249&bvid=BV1tZdHBEEJF&cid=37611178898&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">学业情况</h4>
+                                    <img src="https://s3.bmp.ovh/2026/04/18/EuUZ0v7N.png" class="w-full rounded-lg mb-2">
+                                    <img src="https://s3.bmp.ovh/2026/04/18/Z3kak6ZQ.jpg" class="w-full rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-content hidden" data-category="frontend">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- HTML/CSS/JS 前端开发
+- 版式设计、动态视觉基础
+
+我一开始学网页，就是随便找教程速成了一下。但我不想只做一个简单框架、堆几句文字的东西，太普通了。
+我就想，为什么不做一个个人网页，代替死板的PPT，把我的所有东西都展示出来？这个想法让我开始往深了学。
+我慢慢学HTML搭自己想要的框架，学CSS调布局、配色，做出我喜欢的风格；再学JS，做开头的加载动画、深色模式切换、作品分类这些交互效果。
+整个过程就是在记事本里一遍一遍写、保存、浏览器打开、找问题、修改，循环了无数次，版本改了好多好多遍。现在这个版本我还算满意，但还有很多可以进步的地方。
+前端这个领域没有上限，不管是交互效果，还是审美视觉，都有太多厉害的东西等着我学。我很喜欢这个过程，也很向往做出更高级的效果。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- HTML/CSS/JS 前端开发</p>
+                                    <p>- 版式设计、动态视觉基础</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+我一开始学网页，就是随便找教程速成了一下。但我不想只做一个简单框架、堆几句文字的东西，太普通了。我就想，为什么不做一个个人网页，代替死板的PPT，把我的所有东西都展示出来？这个想法让我开始往深了学。我慢慢学HTML搭自己想要的框架，学CSS调布局、配色，做出我喜欢的风格；再学JS，做开头的加载动画、深色模式切换、作品分类这些交互效果。整个过程就是在记事本里一遍一遍写、保存、浏览器打开、找问题、修改，循环了无数次，版本改了好多好多遍。现在这个版本我还算满意，但还有很多可以进步的地方。前端这个领域没有上限，不管是交互效果，还是审美视觉，都有太多厉害的东西等着我学。我很喜欢这个过程，也很向往做出更高级的效果。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                <h4 class="text-primary font-medium mb-2">前端开发 - 个人自我介绍网页</h4>
+                                <img src="https://s3.bmp.ovh/2026/04/18/r5EsVIuQ.png" class="w-full rounded-lg mb-2">
+                                <img src="https://s3.bmp.ovh/2026/04/18/noOyuBbz.png" class="w-full rounded-lg">
+                            </div>
+                        </div>
+
+                        <div class="category-content hidden" data-category="modeling">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- Blender 三维建模渲染
+- 版式设计、动态视觉基础
+
+我最早对数字媒体技术的印象，就是游戏建模。之前在图书馆看到学长学姐做这类作业，我就特别感兴趣。
+真正上手才发现，建模比我想象的难得太多。我选了相对入门的Blender，刚下载完看着密密麻麻的功能，完全无从下手，连拉个几何体都费劲。
+但我真的感兴趣，硬着头皮一点点啃，最后做出了两个作品。
+第一个是静态孤岛场景，整整做了快一个月。小岛、树、小河、房子，每一个细节、小装饰，经常一个晚上就耗进去了，但做出来特别有成就感。
+第二个是一个粗糙的薯片小动画，灵感来自网上那种“把矿泉水拍出喝不起的样子”的视频，模仿物品掉落的慢动作。只是我的电脑硬件跟不上，播放会卡顿，没能做出我想要的效果。
+建模这条路真的一关一关过，但我越做越喜欢。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- Blender 三维建模渲染</p>
+                                    <p>- 版式设计、动态视觉基础</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+我最早对数字媒体技术的印象，就是游戏建模。之前在图书馆看到学长学姐做这类作业，我就特别感兴趣。真正上手才发现，建模比我想象的难得太多。我选了相对入门的Blender，刚下载完看着密密麻麻的功能，完全无从下手，连拉个几何体都费劲。但我真的感兴趣，硬着头皮一点点啃，最后做出了两个作品。第一个是静态孤岛场景，整整做了快一个月。小岛、树、小河、房子，每一个细节、小装饰，经常一个晚上就耗进去了，但做出来特别有成就感。第二个是一个粗糙的薯片小动画，灵感来自网上那种“把矿泉水拍出喝不起的样子”的视频，模仿物品掉落的慢动作。只是我的电脑硬件跟不上，播放会卡顿，没能做出我想要的效果。建模这条路真的一关一关过，但我越做越喜欢。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">建模作品 1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533569260579&bvid=BV1NMdPBfEWz&cid=38165481488&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">建模作品 2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425289105964&bvid=BV1Y2dHBdERH&cid=37610130333&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-content hidden" data-category="code">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- C 语言 程序基础
+- 逻辑架构、实用程序开发
+
+作为理科生，编程才是我最该扎实的部分，说实话我踩了特别多坑。
+从一个想法到写出能跑的程序，每一步都很难。
+第一个想法来自建模：每次做东西都要手动一点点捏，我就想能不能写个程序，输入描述就直接生成模型？于是我写了个简单代码，能画出三角形、正方形，后来借助AI完善，做了个简易画图工具。
+我一直觉得，程序是为人服务的，不是让人被代码束缚。所以我更想做真正能用的东西。
+于是有了第二个作品：大学生懒人记账本，分好类别，吃喝住行，输入简单数字就能记录，特别适合我们日常用。
+第三个是备考四六级时突发奇想，做了一个简易单词软件，因为软件限制，做成了英译英版本。
+写代码最头疼的就是不停报错，改了一遍又一遍，但每次终于跑通的那一刻，真的特别开心。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- C 语言 程序基础</p>
+                                    <p>- 逻辑架构、实用程序开发</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+作为理科生，编程才是我最该扎实的部分，说实话我踩了特别多坑。从一个想法到写出能跑的程序，每一步都很难。第一个想法来自建模：每次做东西都要手动一点点捏，我就想能不能写个程序，输入描述就直接生成模型？于是我写了个简单代码，能画出三角形、正方形，后来借助AI完善，做了个简易画图工具。我一直觉得，程序是为人服务的，不是让人被代码束缚。所以我更想做真正能用的东西。于是有了第二个作品：大学生懒人记账本，分好类别，吃喝住行，输入简单数字就能记录，特别适合我们日常用。第三个是备考四六级时突发奇想，做了一个简易单词软件，因为软件限制，做成了英译英版本。写代码最头疼的就是不停报错，改了一遍又一遍，但每次终于跑通的那一刻，真的特别开心。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533552547016&bvid=BV1tPdPBaEeR&cid=38165284492&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116533569258022&bvid=BV1KMdPBfEta&cid=38165417954&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">编程作品 3</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116426362847442&bvid=BV11sdWBUEC8&cid=37617207773&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-content hidden" data-category="early">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- Scratch 基础可视化编程
+- 创意游戏设计、动态视觉基础
+
+这些是我小学时做的作品，用Scratch做的小游戏。
+小学我前前后后做了十几个，这里就不放全部了。
+拿出来展示，只是想说明：我不是临时起意，我从小就喜欢数字媒体、喜欢做这些创意类的东西。过去的作品是我的起点，也是我现在坚持的初心。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- Scratch 基础可视化编程</p>
+                                    <p>- 创意游戏设计、动态视觉基础</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+这些是我小学时做的作品，用Scratch做的小游戏。小学我前前后后做了十几个，这里就不放全部了。拿出来展示，只是想说明：我不是临时起意，我从小就喜欢数字媒体、喜欢做这些创意类的东西。过去的作品是我的起点，也是我现在坚持的初心。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">早期作品 - 视频1</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425406546657&bvid=BV1ikdHBbEcP&cid=37611046351&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                                <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                    <h4 class="text-primary font-medium mb-2">早期作品 - 视频2</h4>
+                                    <div class="w-full aspect-video rounded-lg overflow-hidden">
+                                        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116425440103249&bvid=BV1tZdHBEEJF&cid=37611178898&p=1&loop=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="encrypted-media; autoplay"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-content hidden" data-category="study">
+                            <div class="insight-box" data-modal-content="▸ 已自学技能清单：
+- 自主规划学习、高效自学能力
+- 多学科均衡学习、目标驱动自律
+
+我很清楚，我的总绩点确实不占优势，是别人眼里不太适合转专业的那种。
+但我想让老师看到，我对这个专业的热爱、自学能力，还有单科实力，都不差。
+和数媒最相关的编程我考了89分，高数82分；英语四级615分，只是网课操作失误导致期末分低；其他科目成绩也都正常。
+我不认死理、不躺平，一直相信优绩主义。一边在做家教锻炼自己，一边泡图书馆补成绩、学技能、完善作品集。
+之前成绩不好，主要是学习方法不对，这学期我已经在调整状态、拼绩点。
+请老师相信，我绝对不会掉队、不会挂科，只要能进入这个专业，我一定会全力跟上，深耕下去。
+
+热爱可抵万难，探索永无止境。">
+                                <svg class="cloud-line" viewBox="0 0 48 32"><path d="M12,24 C8,24 6,20 8,16 C6,12 10,8 16,8 C18,4 24,4 26,8 C32,6 38,10 36,16 C40,20 36,24 32,24 Z"/></svg>
+                                <h3 class="text-xl font-bold text-primary mb-3">作品灵感手记</h3>
+                                <div class="text-gray-300 text-sm mb-2">
+                                    <p class="mb-1">▸ 已自学技能清单：</p>
+                                    <p>- 自主规划学习、高效自学能力</p>
+                                    <p>- 多学科均衡学习、目标驱动自律</p>
+                                </div>
+                                <p class="text-gray-200 leading-relaxed mb-3">
+我很清楚，我的总绩点确实不占优势，是别人眼里不太适合转专业的那种。但我想让老师看到，我对这个专业的热爱、自学能力，还有单科实力，都不差。和数媒最相关的编程我考了89分，高数82分；英语四级615分，只是网课操作失误导致期末分低；其他科目成绩也都正常。我不认死理、不躺平，一直相信优绩主义。一边在做家教锻炼自己，一边泡图书馆补成绩、学技能、完善作品集。之前成绩不好，主要是学习方法不对，这学期我已经在调整状态、拼绩点。请老师相信，我绝对不会掉队、不会挂科，只要能进入这个专业，我一定会全力跟上，深耕下去。
+                                </p>
+                                <p class="watermark-text">热爱可抵万难，探索永无止境。</p>
+                                <button class="view-detail mt-3 px-4 py-1 bg-accent/60 hover:bg-accent rounded-lg text-sm transition-all">查看详情</button>
+                            </div>
+                            <div class="work-card bg-gray-800/50 rounded-xl p-4 border border-primary/20">
+                                <h4 class="text-primary font-medium mb-2">学业情况</h4>
+                                <img src="https://s3.bmp.ovh/2026/04/18/EuUZ0v7N.png" class="w-full rounded-lg mb-2">
+                                <img src="https://s3.bmp.ovh/2026/04/18/Z3kak6ZQ.jpg" class="w-full rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-8 text-center text-gray-500 text-sm py-3 border-t border-primary/10">
+            <p>© 2025 | 刘嘉仪个人作品集网页</p>
+        </footer>
+    </div>
+
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for(let i=0;i<10;i++){
+                const p = document.createElement('div');
+                p.className = 'float-particle';
+                const size = Math.random()*12+4;
+                p.style.width = size+'px';
+                p.style.height = size+'px';
+                p.style.left = Math.random()*100+'%';
+                p.style.top = Math.random()*100+'%';
+                p.style.animationDelay = Math.random()*8+'s';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        const bgm = document.getElementById('bgm');
+        const bgmToggle = document.getElementById('bgmToggle');
+        let bgmPlay = false;
+        bgmToggle.addEventListener('click',()=>{
+            if(bgmPlay){
+                bgm.pause();
+                bgmToggle.innerHTML = '<i class="fa fa-music text-accent"></i>';
+            }else{
+                bgm.play().catch(err => {});
+                bgmToggle.innerHTML = '<i class="fa fa-pause text-accent"></i>';
+            }
+            bgmPlay = !bgmPlay;
+        })
+
+        function startPacmanAnimation(){
+            const dots=document.querySelectorAll('.dot');
+            const ellipsis=document.getElementById('ellipsis');
+            let e=0,t=1;
+            const n=setInterval(()=>{
+                if(e<dots.length){
+                    dots[e].style.animation='fadeOut 0.3s forwards';
+                    e++;
+                    e%2==0&&t<6&&(t++,ellipsis.textContent='.'.repeat(t));
+                }else{
+                    clearInterval(n);
+                    setTimeout(()=>{
+                        const loader=document.getElementById('loader');
+                        const mainContent=document.getElementById('main-content');
+                        loader.classList.add('opacity-0');
+                        loader.style.transition='opacity 0.5s ease';
+                        setTimeout(()=>{
+                            loader.style.display='none';
+                            mainContent.classList.remove('hidden');
+                            mainContent.style.animation='fadeIn 0.8s ease forwards';
+                        },300);
+                    },300);
+                }
+            },200);
+        }
+
+        const darkModeBtn=document.getElementById('darkModeBtn');
+        const modeIcon=document.getElementById('modeIcon');
+        const body=document.body;
+        const mainTitle=document.getElementById('main-title');
+        let isDark=false;
+        const org=tailwind.config.theme.extend.colors.secondary;
+        const dark=tailwind.config.theme.extend.colors.darkModeBg;
+
+        darkModeBtn.addEventListener('click',()=>{
+            if(!isDark){
+                body.style.backgroundColor=dark;
+                document.querySelectorAll('.bg-gradient-dark').forEach(el=>{
+                    el.style.background=`linear-gradient(135deg, #0f0f1a 0%, ${dark} 100%)`;
+                });
+                modeIcon.classList.replace('fa-moon-o','fa-sun-o');
+                mainTitle.classList.remove('text-gray-800');
+                mainTitle.classList.add('text-accent');
+                isDark=true;
+            }else{
+                body.style.backgroundColor=org;
+                document.querySelectorAll('.bg-gradient-dark').forEach(el=>{
+                    el.style.background=`linear-gradient(135deg, #0f0f1a 0%, ${org} 100%)`;
+                });
+                modeIcon.classList.replace('fa-sun-o','fa-moon-o');
+                mainTitle.classList.remove('text-accent');
+                mainTitle.classList.add('text-gray-800');
+                isDark=false;
+            }
+        });
+
+        const categoryBtns=document.querySelectorAll('.category-btn');
+        const categoryContents=document.querySelectorAll('.category-content');
+        categoryBtns.forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                categoryBtns.forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat=btn.getAttribute('data-category');
+                categoryContents.forEach(c=>{
+                    c.classList.add('hidden');
+                    c.getAttribute('data-category')===cat&&c.classList.remove('hidden');
+                });
+            });
+        });
+
+        const modalMask=document.getElementById('modalMask');
+        const modalContent=document.getElementById('modalContent');
+        const modalClose=document.getElementById('modalClose');
+        const viewBtns=document.querySelectorAll('.view-detail');
+
+        viewBtns.forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                const text=btn.closest('.insight-box').dataset.modalContent;
+                modalContent.textContent = text;
+                modalMask.classList.remove('hidden');
+            })
+        })
+        modalClose.addEventListener('click',()=>modalMask.classList.add('hidden'));
+        modalMask.addEventListener('click',(e)=>{
+            if(e.target===modalMask) modalMask.classList.add('hidden');
+        })
+
+        // 转专业动机 超大弹窗
+        const majorModalMask = document.getElementById('majorModalMask');
+        const majorModalContent = document.getElementById('majorModalContent');
+        const majorModalClose = document.getElementById('majorModalClose');
+        const majorViewBtns = document.querySelectorAll('.major-view-detail');
+
+        const majorText = `第一个层面，是关于“被调剂后的不甘与觉醒”。
+从小学开始，我就与数字媒体技术这个领域有过接触——Scratch、Flash 8，还跟着老师团队拿了市级奖项，那时候不懂什么叫“专业”，但那种“用技术做出作品，用作品获得荣誉”的快乐，我一直记得。
+高考填完志愿那天还剩三个小时提交志愿表，我在反反复复确认自己内心是真心喜欢数字媒体技术并且愿意为之努力，作一番成就，我把它改为了我的第一志愿。
+但录取结果出来那天，我被调剂了。说实话，那天晚上我失眠了。不是因为工业设计不好，而是因为我清楚地知道，我把数媒技写在第一志愿的时候，心里想的是什么——我想做那种“能用技术把想法变成作品”的事情，我想做我打心底热爱的东西，那是我小时候愿意旷课去完成的事情。
+当然，不甘心没有用，我得做点什么。所以从大一开学第一天起，我就在为转专业做准备。我主动在各种各样的平台去了解数媒技的课程设置、培养方案，去问学长学姐这个专业到底学什么、做什么。越了解，我越确定——这不是我一时冲动的选择，而是我真正想走的路。
+
+第二个层面，是关于我对这个专业的理解。
+我理解中的数字媒体技术，它的核心不是软件操作，也不是单纯的编程，而是成为“技术”和“创意”之间的桥梁。
+很多工科生做的作品技术很强，但不好看、不好用；很多艺术生做的作品很漂亮，但实现不了复杂的交互。而数媒技要培养的，恰恰是那种能把两边连起来的人。
+而作为纯理科女生，我喜欢写代码时那种严密的逻辑感，也喜欢做建模、排版时那种把想法变成画面的成就感。我不想在技术和设计之间二选一，因为我觉得真正好的数字作品，两者缺一不可。
+
+第三个层面，是关于我内心的那种“非去不可”的感觉。
+说实话，在准备这些作品的过程中，我经常熬夜。改网页改到凌晨两点、调Blender的灯光调了一小时还是不满意、C语言程序的bug改了整整一个下午——但我从来没有觉得痛苦或者想放弃。
+相反，每次问题解决的那一刻，我都会特别兴奋，甚至会激动地站起来走两圈。那种“从0到1把想法做出来”的成就感，是我在其它任何事情上都没有体验过的。
+我记得有一次，我的C语言程序终于跑通了，输入“triangle”画出了三角形，我当时盯着那个黑色的控制台窗口，心里想的是：这就是我想做的事情，这就是我想待的地方。
+
+所以，我想转专业，不是因为我讨厌现在的专业，也不是因为数媒技听起来更好听。而是因为我在做这些事情的时候，感觉到了一种前所未有的“对”。这种感觉骗不了人。
+
+所以今天我站在这里，准备了诸多作品，不是来证明我有多厉害，而是想诚实地告诉老师们：我找到了自己真正想做的事情，希望您能给我一个继续走下去的机会。
+
+然后再来说明一下我的学业情况：
+首先是高考成绩，也在评委老师们的手里，我非常清楚我的高考成绩和期末绩点不算优秀，不能给我带来什么优势。
+但是与数字媒体技术相关联的编程课程拿到89分、高数82分，都还不算太烂；英语四级615分，我也想借此说明，大学英语成绩并不能完全定义我的英语水平；近代史也能够拿到95分。
+当然，绩点也是实实在在的，我也不能自卖自夸。但是接下来作品展示环节，希望能用一些实际证明：我只是暂时没找到合适的学习方法，但我的自学能力、执行力、抗压能力，在专业学习中都能充分体现。我不是不够聪明，只是还没找对方法，但是我擅长笨鸟先飞，愿意为热爱全力以赴。`;
+
+        majorViewBtns.forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                majorModalContent.textContent = majorText;
+                majorModalMask.classList.remove('hidden');
+            })
+        })
+        majorModalClose.addEventListener('click',()=>majorModalMask.classList.add('hidden'));
+        majorModalMask.addEventListener('click',(e)=>{
+            if(e.target===majorModalMask) majorModalMask.classList.add('hidden');
+        })
+
+        document.getElementById('current-date').textContent=new Date().toISOString().split('T')[0];
+        window.addEventListener('DOMContentLoaded',startPacmanAnimation());
+    </script>
+</body>
+</html>
